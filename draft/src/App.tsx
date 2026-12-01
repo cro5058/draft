@@ -1,12 +1,12 @@
 import './App.css'
+import Canvas from './Canvas';
 
-function App() {
+export default function App() {
   
   return (
-    <>
-	<p>Hey there! I am using React.</p>
-    </>
-  )
+  <>
+    <p>Hey there! I am using React.</p>
+    <Canvas />
+  </>
+  );
 }
-
-export default App
