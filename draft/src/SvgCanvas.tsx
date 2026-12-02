@@ -8,7 +8,7 @@ type SvgCanvasProps = {
 
 export default function SvgCanvas({ shapes }: SvgCanvasProps) {
 	return (
-		<svg id="mainSvgCanvas" height="300" width="300">
+		<svg id="mainSvgCanvas" height="300" width="300" viewBox='0 0 300 300'>
 			{shapes.map(shape => {
 				switch (shape.type) {
 					case 'circle':
