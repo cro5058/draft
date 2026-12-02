@@ -1,6 +1,7 @@
 import './App.css'
 import SvgCanvas from './SvgCanvas';
 import type { Shape } from './types';
+import { useState } from 'react'; 
 
 
 const shapesList: Shape[] = [
@@ -11,10 +12,28 @@ const shapesList: Shape[] = [
 
 
 export default function App() {
+  // Shapes that are to be drawn on the canvas
+  const [shapes, setShapes] = useState<Shape[]>(shapesList);
+
+  // Next shape to draw
+  //FIXME: keep track of the next shape to draw
+  const [nextShape, setNextShape] = useState(null);
+
+  function clearCanvas() {
+    setShapes([]);
+  }
+
   return (
   <>
-    <h1>SVG Canvas</h1>
-    <SvgCanvas shapes={shapesList} />
+    <div>
+      { /* FIXME: make the buttons work */ }
+      <h1>SVG Canvas</h1>
+      <button>Circle</button>
+      <button>Rectangle</button>
+      <button>Line</button>
+      <button onClick={ () => clearCanvas()}>Clear Canvas</button>
+    </div>
+      <SvgCanvas shapes={shapes} />
   </>
   );
 }
