@@ -13,7 +13,7 @@ const shapesList: Shape[] = [
 export default function App() {
   return (
   <>
-    <p>Hey there! I am using React.</p>
+    <h1>SVG Canvas</h1>
     <SvgCanvas shapes={shapesList} />
   </>
   );
