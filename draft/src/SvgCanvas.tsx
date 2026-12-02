@@ -9,6 +9,7 @@ type SvgCanvasProps = {
 export default function SvgCanvas({ shapes }: SvgCanvasProps) {
 	return (
 		<svg id="mainSvgCanvas" height="300" width="300" viewBox='0 0 300 300'>
+			<g id="mainGroup">
 			{shapes.map(shape => {
 				switch (shape.type) {
 					case 'circle':
@@ -19,6 +20,7 @@ export default function SvgCanvas({ shapes }: SvgCanvasProps) {
 						return <line key={shape.id} x1={shape.x1} y1={shape.y1} x2={shape.x2} y2={shape.y2} stroke={shape.color} />;
 				}
 			})}
+			</g>
 		</svg>
 	)
 }
